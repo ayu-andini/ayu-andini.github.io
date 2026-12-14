@@ -12,40 +12,26 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('light') // Default to light, let useEffect handle the rest
+  const [theme, setTheme] = useState<Theme>('light')
 
+  // The inline script in layout.tsx has already set the class; read it back
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') as Theme | null
-    const systemPrefersDark = window.matchMedia(
-      '(prefers-color-scheme: dark)'
-    ).matches
-    
-    let initialTheme: Theme
-    if (savedTheme) {
-      initialTheme = savedTheme
-    } else {
-      initialTheme = systemPrefersDark ? 'dark' : 'light'
-    }
-
-    setTheme(initialTheme)
-    if (initialTheme === 'dark') {
-      document.documentElement.classList.add('dark')
-    } else {
-      document.documentElement.classList.remove('dark')
-    }
+    setTheme(document.documentElement.classList.contains('dark') ? 'dark' : 'light')
   }, [])
 
   const toggleTheme = () => {
-    setTheme((prevTheme) => {
-      const newTheme = prevTheme === 'dark' ? 'light' : 'dark'
-      localStorage.setItem('theme', newTheme)
-      if (newTheme === 'dark') {
-        document.documentElement.classList.add('dark')
-      } else {
-        document.documentElement.classList.remove('dark')
-      }
-      return newTheme
-    })
+    const next = theme === 'dark' ? 'light' : 'dark'
+    const apply = () => document.documentElement.classList.toggle('dark', next === 'dark')
+    // Cross-fade the whole page where the browser supports it; plain switch everywhere else
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(apply)
+    } else {
+      apply()
+    }
+    try {
+      localStorage.setItem('theme', next)
+    } catch {}
+    setTheme(next)
   }
 
   return (

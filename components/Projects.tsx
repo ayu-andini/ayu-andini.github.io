@@ -1,184 +1,134 @@
-'use client'
+const qaRepo = 'https://github.com/ayu-andini/qa-manual-testing-portfolio-1'
+
+const devProjects = [
+  {
+    title: 'Splitsy',
+    subtitle: 'Bill-splitting web app',
+    description:
+      'Upload a receipt and the Google Gemini API extracts the items, or enter them by hand. Bills split equally or per item, and results can be shared to WhatsApp or copied.',
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Gemini API'],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/ayu-andini/split-bill-splitsy' },
+      { label: 'Live demo', href: 'https://split-bill-splitsy.vercel.app/' },
+    ],
+  },
+  {
+    title: 'Rosezzty',
+    subtitle: 'Pre-order online shop, academic project',
+    description:
+      'I designed the MySQL schema, built the Express.js REST API and the Vue.js frontend, and tested the login and order-tracking endpoints in Postman before integration.',
+    tech: ['Vue.js', 'Express.js', 'MySQL', 'Postman'],
+    links: [
+      { label: 'Frontend', href: 'https://github.com/ayu-andini/rosezetty-frontend' },
+      { label: 'Backend', href: 'https://github.com/ayu-andini/rosezetty-backend' },
+    ],
+  },
+  {
+    title: 'Siera',
+    subtitle: 'Wedding organizer booking site, academic project',
+    description: 'Booking system with reservation management and data processing, built on Laravel and MySQL.',
+    tech: ['Laravel', 'Tailwind CSS', 'MySQL', 'Postman'],
+    links: [{ label: 'GitHub', href: 'https://github.com/ayu-andini/sierawo-laravel' }],
+  },
+]
+
+const linkClass =
+  'inline-flex items-center px-4 py-3 rounded-lg text-sm font-medium bg-gray-100 text-gray-800 dark:bg-white/10 dark:text-gray-200 hover:underline active:scale-95 transition'
 
 export default function Projects() {
-  const projects = [
-    {
-      title: 'Split Bill App - Splitsy',
-      description: 'Modern web app to split bills easily using receipt scanning or manual input. Built using Google Gemini API to extract receipt data automatically and convert it into structured JSON.',
-      image: '💰',
-      features: [
-        '📸 Receipt upload with AI OCR extraction',
-        '✍️ Manual item entry',
-        '➗Flexible splitting (equal or per-item)',
-        '🌓 Dark / Light mode',
-        '📱Mobile-first design'
-      ],
-      tech: ['Next.js 14', 'TypeScript', 'TailwindCSS', 'Google Gemini AI'],
-      github: 'https://github.com/ayu-andini/splitsy',
-      demo: 'https://split-bill-splitsy.vercel.app/',
-      color: 'from-accent to-primary',
-    },
-    {
-      title: 'Pre-Order Online Shop System - Rosezzty',
-      description: 'A comprehensive online shop platform for pre-order management with real-time inventory tracking, secure payment, and customer management system.',
-      image: '🛒',
-      features: [
-        'Real-time inventory management',
-        'Secure payment',
-        'Customer order tracking',
-        'Admin dashboard with analytics',
-      ],
-      tech: ['Vue.js', 'Express.js', 'MySQL', 'TailwindCSS'],
-      github: 'https://github.com/ayu-andini/rosezetty-frontend',
-      // demo: null,
-      color: 'from-primary to-secondary',
-    },
-    {
-      title: 'Wedding Organizer Platform - Siera',
-      description: 'Full-featured wedding organizer website with booking system, vendor management, and customizable package options for couples planning their special day.',
-      image: '💍',
-      features: [
-        'Package customization system',
-        'Vendor portfolio showcase',
-        'Booking and reservation management',
-        'Payment tracking',
-      ],
-      tech: ['Laravel', 'TailwindCSS', 'MySQL'],
-      github: 'https://github.com/ayu-andini/rosezetty-frontend',
-      // demo: null,
-      color: 'from-secondary to-accent',
-    },
-    {
-      title: 'Finance Tracking App - CashFlowMate',
-      description: 'Cloud-based personal finance tracking application built as Bangkit Capstone Project. Helps users manage expenses, track budgets, and visualize spending patterns.',
-      image: '💰',
-      features: [
-        'Expense tracking and categorization',
-        'Budget planning and monitoring',
-        'Visual spending analytics',
-        'Cloud synchronization',
-      ],
-      tech: ['Google Cloud', 'Node.js', 'Express.js'],
-      github: 'https://github.com/Ayuu13',
-      // demo: null,
-      color: 'from-accent to-primary',
-    }
-  ]
-
   return (
-    <section id="projects" className="py-10 relative bg-gray-50 dark:bg-gray-900">
+    <section id="projects" className="py-16 lg:py-20 bg-gray-50 dark:bg-gray-900">
       <div className="container mx-auto px-6">
-        <div className="max-w-7xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center mb-7">
-            <h2 className="text-4xl lg:text-5xl font-bold mb-3 text-gray-700 dark:text-gray-300">
-              Featured <span className="gradient-text">Projects</span>
-            </h2>
-            <p className="text-gray-600 dark:text-gray-400 text-lg">
-              Some of my recent work and contributions
+        <div className="max-w-6xl mx-auto">
+          <h2 className="reveal text-4xl lg:text-5xl font-bold mb-10 text-center text-gray-900 dark:text-white">
+            Featured <span className="text-primary">projects</span>
+          </h2>
+
+          <article className="reveal rounded-2xl border-2 border-primary/40 bg-white dark:bg-gray-800 p-6 md:p-10">
+            <p className="text-sm font-semibold text-primary mb-2">QA project</p>
+            <h3 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">QA Manual Testing Portfolio</h3>
+            <p className="text-gray-600 dark:text-gray-400 mb-4">Nusacodes QA Engineer Bootcamp final project, Oct – Nov 2026</p>
+            <p className="text-gray-700 dark:text-gray-300 mb-6 max-w-3xl">
+              Manual testing case study on four public practice applications: OrangeHRM and SauceDemo (web),
+              Fly Notes (Android), and JSONPlaceholder (REST API). The repository holds the test plan, test cases,
+              bug reports with screenshots, and a test summary report.
             </p>
-          </div>
 
-          {/* Projects Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {projects.map((project, index) => (
-              <div
-                key={index}
-                className="group relative bg-white dark:bg-gray-800 rounded-2xl overflow-hidden dark:border-white/10 hover:border-primary/50 transition-all duration-300 hover:-translate-y-2"
+            <ul className="list-disc pl-5 space-y-2 marker:text-primary text-gray-700 dark:text-gray-300 mb-6 max-w-3xl">
+              <li>22 UI test cases (17 web, 5 mobile) with positive and negative cases: 21 passed, 1 failed.</li>
+              <li>4 CRUD requests tested in Postman, all returning the expected status code and response.</li>
+              <li>
+                3 bugs reported: SauceDemo product sorting does nothing, typing in the checkout Last Name field
+                overwrites First Name (High severity), and Fly Notes saves an empty note.
+              </li>
+            </ul>
+
+            <ul className="flex flex-wrap gap-2 mb-6">
+              {['Manual testing', 'Test cases', 'Bug reports', 'Postman', 'Google Sheets', 'Android'].map((tag) => (
+                <li key={tag} className="px-3 py-1 rounded-full border border-primary/40 bg-primary/10 text-xs font-medium text-gray-900 dark:text-white">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={qaRepo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3 bg-primary rounded-full text-white dark:text-gray-900 font-medium hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/30 active:scale-95 transition"
               >
-                {/* Project Image/Icon */}
-                <div className={`relative h-48 bg-gradient-to-br ${project.color} flex items-center justify-center`}>
-                  <div className="text-8xl group-hover:scale-110 transition-transform duration-300">
-                    {project.image}
-                  </div>
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-300"></div>
+                View repository
+              </a>
+              <a
+                href={`${qaRepo}/blob/main/docs/test-summary-report.md`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3 border-2 border-primary rounded-full text-primary font-medium hover:bg-primary hover:text-white dark:hover:text-gray-900 active:scale-95 transition"
+              >
+                Read the test summary
+              </a>
+            </div>
+          </article>
+
+          <h3 className="reveal text-2xl font-bold text-gray-900 dark:text-white mt-16 mb-2">Development projects</h3>
+          <p className="reveal text-gray-700 dark:text-gray-300 mb-6">Web applications I built before moving into QA.</p>
+
+          <div className="grid gap-6 lg:grid-cols-3">
+            {devProjects.map((project, i) => (
+              <article key={project.title} style={{ transitionDelay: `${i * 120}ms` }} className="reveal flex flex-col rounded-xl bg-white dark:bg-gray-800 p-6">
+                <h4 className="text-xl font-bold text-gray-900 dark:text-white">{project.title}</h4>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">{project.subtitle}</p>
+                <p className="text-gray-700 dark:text-gray-300 mb-4">{project.description}</p>
+                <ul className="flex flex-wrap gap-2 mb-5">
+                  {project.tech.map((tech) => (
+                    <li key={tech} className="px-3 py-1 rounded-full border border-gray-300 dark:border-white/20 text-xs text-gray-700 dark:text-gray-300">
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex flex-wrap gap-2 mt-auto">
+                  {project.links.map((link) => (
+                    <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                      {link.label}
+                      <span className="sr-only">: {project.title}</span>
+                    </a>
+                  ))}
                 </div>
-
-                {/* Project Info */}
-                <div className="p-6 space-y-4">
-                  <div>
-                    <h3 className="text-2xl font-bold text-gray-700 dark:text-gray-300 mb-2 group-hover:text-primary transition-colors duration-300">
-                      {project.title}
-                    </h3>
-                    <p className="text-gray-600 dark:text-gray-400 text-sm">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  {/* Features */}
-                  <div className="space-y-2">
-                    <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">Key Features:</p>
-                    {project.features.map((feature, idx) => (
-                      <div key={idx} className="flex items-start gap-2">
-                        <span className="text-primary text-xs mt-0.5">▹</span>
-                        <span className="text-gray-600 dark:text-gray-400 text-xs">{feature}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Tech Stack */}
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    {project.tech.map((tech, idx) => (
-                      <span
-                        key={idx}
-                        className="px-3 py-1 bg-primary/10 border border-primary/30 rounded-full text-xs text-primary font-medium"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Links */}
-                  <div className="flex gap-4 pt-0">
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 rounded-lg text-sm text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-all duration-300"
-                      >
-                        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                          <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                        </svg>
-                        GitHub
-                      </a>
-                    )}
-                    {project.demo && (
-                      <a
-                        href={project.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-primary to-secondary hover:shadow-lg hover:shadow-primary/50 rounded-lg text-sm text-white transition-all duration-300"
-                      >
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                        </svg>
-                        Live Demo
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
+              </article>
             ))}
           </div>
 
-          {/* More Projects Link */}
-          <div className="text-center mt-5">
-            <p className="text-gray-600 dark:text-gray-400 mb-4">
-              Want to see more of my work?
-            </p>
+          <p className="reveal text-center mt-10">
             <a
               href="https://github.com/ayu-andini"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-3 border-2 border-primary rounded-full text-primary font-medium hover:bg-primary hover:text-white transition-all duration-300 hover:-translate-y-1"
+              className="inline-block py-3 text-primary font-medium underline underline-offset-4 hover:no-underline"
             >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-              </svg>
-              View All Projects on GitHub
+              All repositories on GitHub
             </a>
-          </div>
+          </p>
         </div>
       </div>
     </section>

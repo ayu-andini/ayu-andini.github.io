@@ -1,158 +1,105 @@
-'use client'
+const experiences = [
+  {
+    title: 'Project Coordinator (QA/UAT & QC)',
+    company: 'PT Akusara Gautama Solution',
+    period: 'Jul 2026 – Present',
+    description: 'Hands-on UAT and quality control for two government web applications.',
+    achievements: [
+      'SIKN-JIKN for the National Archives of the Republic of Indonesia (ANRI): wrote 73 UAT test steps from the BRD for 11 modules, all accepted by the client.',
+      'SIKN-JIKN: ran functional and integration testing in production (22 test cases, 6 integration flows) and escalated security findings to the developers.',
+      'SIAPMUTU Gen II for the Ministry of Marine Affairs and Fisheries (KKP): designed and ran 130 UAT scenarios across 3 certification modules, with a 100% pass rate at handover.',
+      'SIAPMUTU: tested end-to-end flows for 6+ user roles with test data I prepared, logged 80+ defects with annotated screenshots and priority levels, and re-tested every fix with the developers before closing it.',
+      'Applied a 4-stage quality gate on SIKN-JIKN (developer test, internal QC, user review, production re-check) and verified helpdesk fixes in production: 37 tickets resolved during the contract.',
+      'Wrote UAT documents, user manuals, meeting minutes, and weekly and monthly reports presented to client leadership.',
+      'Used Claude and small Python/JS scripts to speed up reporting and screenshot annotation, and checked every number by hand before it reached the client.',
+    ],
+    tags: ['UAT', 'Functional testing', 'Integration testing', 'Bug tracking', 'Google Sheets', 'Postman'],
+  },
+  {
+    title: 'Fullstack Developer Mentor',
+    company: 'PT DumbWays Indonesia Teknologi',
+    period: 'Sep 2025 – Mar 2026',
+    location: 'Hybrid',
+    description: 'Mentored students building fullstack web applications.',
+    achievements: [
+      'Mentored 70+ students building fullstack web applications with React.js, Node.js/Express.js, and SQL.',
+      'Reviewed code and project features against requirements, pointed out bugs, and walked students through debugging them.',
+      'Gave structured feedback on functionality, usability, and code quality before final project submission.',
+    ],
+    tags: ['React.js', 'Express.js', 'PostgreSQL', 'Supabase', 'Next.js', 'Git'],
+  },
+  {
+    title: 'Front End Developer, Project-Based Virtual Intern',
+    company: 'Core Initiative Studio x Rakamin Academy',
+    period: 'Apr – May 2025',
+    location: 'Remote',
+    description: 'Built e-commerce interfaces in a project-based internship.',
+    achievements: [
+      'Built responsive e-commerce pages with Vue.js and connected them to backend APIs.',
+      'Tested features during development and fixed the issues I found.',
+      'Applied basic CI/CD and deployment concepts.',
+    ],
+    tags: ['Vue.js', 'REST API', 'CI/CD'],
+  },
+  {
+    title: 'Lab Assistant & Daily Supervisor',
+    company: 'Basic Physics Laboratory, Gunadarma University',
+    period: 'Apr 2023 – May 2025',
+    location: 'Depok',
+    description: 'Ran daily practicum classes and kept lab records.',
+    achievements: [
+      'Coordinated assistants across 10+ daily practicum classes and kept lab procedures and systems running.',
+      'Documented results for 150+ students and kept academic records accurate.',
+    ],
+    tags: [],
+  },
+]
 
 export default function Experience() {
-  const experiences = [
-    {
-      title: 'Fullstack Development Mentor',
-      company: 'PT DumbWays Indonesia Teknologi',
-      period: 'September 2025 - March 2026',
-      location: 'Hybrid',
-      description: 'Mentoring students in fullstack web development from fundamentals to advanced concepts.',
-      achievements: [
-        'Mentored 70+ students in online & offline methods',
-        'Delivered comprehensive fullstack curriculum using Express.js, React.js, Next.js, PostgreSQL, and Supabase',
-        'Facilitated code reviews, live coding sessions, and technical interview simulations',
-        'Guided students through real-world project development and deployment',
-        'Achieved 95% student satisfaction rate in technical mentorship',
-      ],
-      tech: ['Express.js', 'React.js', 'PostgreSQL', 'Git', 'Github','Supabase','Next.js'],
-      icon: '💼',
-      color: 'from-primary to-secondary',
-    },
-    {
-      title: 'Daily Supervisor & Teaching Assistant',
-      company: 'Gunadarma University',
-      period: 'September 2023 - May 2025',
-      location: 'Jakarta, Indonesia',
-      description: 'Led practicum sessions and supported students in technical learning environments.',
-      achievements: [
-        'Led hands-on practicum sessions for programming courses',
-        'Supported 150+ students in understanding complex technical concepts',
-        'Managed laboratory operations and equipment',
-        'Processed and evaluated academic results with accuracy',
-        'Collaborated with faculty to improve curriculum delivery',
-      ],
-      tech: ['Basic Physics', 'Physics Practice','Leader Assistant'],
-      icon: '🎓',
-      color: 'from-secondary to-accent',
-    },
-    {
-      title: 'Cloud Computing Cohort',
-      company: 'Bangkit Academy (by Google, Goto, Traveloka)',
-      period: 'August 2023 - January 2024',
-      location: 'Remote',
-      description: 'Intensive program focused on cloud computing and application development.',
-      achievements: [
-        'Implemented cloud solutions using Google Cloud Platform (GCP)',
-        'Built and deployed cloud-based applications',
-        'Managed cloud infrastructure and services',
-        'Collaborated on capstone project: CashFlowMate (finance tracking app)',
-        'Gained hands-on experience with cloud architecture and DevOps practices',
-      ],
-      tech: ['Google Cloud', 'Cloud Architecture', 'DevOps', 'Kubernetes'],
-      icon: '☁️',
-      color: 'from-accent to-primary',
-    },
-  ]
-
   return (
-    <section id="experience" className="py-10 relative bg-white dark:bg-gray-800">
+    <section id="experience" className="py-16 lg:py-20 bg-white dark:bg-gray-800">
       <div className="container mx-auto px-6">
-        <div className="max-w-5xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center mb-6">
-            <h2 className="text-4xl lg:text-5xl font-bold mb-4 text-gray-700 dark:text-gray-200">
-              Work <span className="gradient-text">Experience</span>
-            </h2>
-            <p className="text-gray-600 dark:text-gray-400 text-lg">
-              My journey in tech education and development
-            </p>
-          </div>
+        <div className="max-w-4xl mx-auto">
+          <h2 className="reveal text-4xl lg:text-5xl font-bold mb-10 text-center text-gray-900 dark:text-white">
+            Work <span className="text-primary">experience</span>
+          </h2>
 
-          {/* Timeline */}
-          <div className="space-y-12">
-            {experiences.map((exp, index) => (
-              <div
-                key={index}
-                className="relative pl-8 md:pl-12 border-l-2 border-primary/30 hover:border-primary transition-all duration-300"
-              >
-                {/* Timeline dot */}
-                <div className="absolute -left-3 top-0 w-6 h-6 rounded-full bg-gradient-to-br from-primary to-secondary dark:border-gray-800"></div>
+          <ol className="space-y-10">
+            {experiences.map((exp) => (
+              <li key={exp.title} className="reveal relative pl-6 md:pl-10">
+                <span className="timeline-line absolute left-0 top-0 bottom-0 w-0.5 bg-primary/30" aria-hidden="true"></span>
+                <span className="timeline-dot absolute -left-[5px] top-2 w-3 h-3 rounded-full bg-primary" aria-hidden="true"></span>
 
-                {/* Content card */}
-                <div className="gradient-border hover-lift">
-                  <div className="gradient-border-content bg-gray-50 dark:bg-gray-900">
-                    <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-                      <div className="flex items-start gap-4">
-                        <div className="text-5xl">{exp.icon}</div>
-                        <div>
-                          <h3 className="text-2xl font-bold text-gray-700 dark:text-gray-300 mb-1">
-                            {exp.title}
-                          </h3>
-                          <p className="text-primary font-semibold mb-1">
-                            {exp.company}
-                          </p>
-                          <div className="flex flex-wrap gap-2 text-sm text-gray-500 dark:text-gray-500">
-                            <span className="flex items-center gap-1">
-                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                              </svg>
-                              {exp.period}
-                            </span>
-                            <span>•</span>
-                            <span className="flex items-center gap-1">
-                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                              </svg>
-                              {exp.location}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">{exp.title}</h3>
+                <p className="text-primary font-semibold">{exp.company}</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                  {exp.period}
+                  {exp.location && ` · ${exp.location}`}
+                </p>
 
-                    <p className="text-gray-700 dark:text-gray-200 mb-4">{exp.description}</p>
+                <p className="text-gray-800 dark:text-gray-200 mb-3">{exp.description}</p>
 
-                    {/* Achievements */}
-                    <div className="space-y-2 mb-6">
-                      {exp.achievements.map((achievement, idx) => (
-                        <div key={idx} className="flex items-start gap-2">
-                          <span className="text-primary mt-1">▹</span>
-                          <span className="text-gray-600 dark:text-gray-300 text-sm">{achievement}</span>
-                        </div>
-                      ))}
-                    </div>
+                <ul className="list-disc pl-5 space-y-2 marker:text-primary text-gray-700 dark:text-gray-300">
+                  {exp.achievements.map((achievement) => (
+                    <li key={achievement}>{achievement}</li>
+                  ))}
+                </ul>
 
-                    {/* Tech stack */}
-                    <div className="flex flex-wrap gap-2">
-                      {exp.tech.map((tech, idx) => (
-                        <span
-                          key={idx}
-                          className="px-3 py-1 bg-gray-100 dark:bg-white/5 dark:border-white/10 rounded-full text-xs text-gray-700 dark:text-gray-300"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
+                {exp.tags.length > 0 && (
+                  <ul className="flex flex-wrap gap-2 mt-4">
+                    {exp.tags.map((tag) => (
+                      <li
+                        key={tag}
+                        className="px-3 py-1 rounded-full border border-gray-300 dark:border-white/20 text-xs text-gray-700 dark:text-gray-300"
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
             ))}
-          </div>
-
-          {/* Call to action */}
-          <div className="mt-8 text-center">
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-primary to-secondary rounded-full text-white font-medium hover:shadow-lg hover:shadow-primary/50 transition-all duration-300 hover:-translate-y-1"
-            >
-              <span>Want to work together?</span>
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </a>
-          </div>
+          </ol>
         </div>
       </div>
     </section>
